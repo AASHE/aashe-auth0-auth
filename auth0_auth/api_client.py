@@ -15,7 +15,7 @@ class AASHEAccountsAPIClient:
 
     def get_user_profile(self, username):
 
-        response = requests.get(self.accounts_base_url + f"user_profile?username={username}", headers=self.headers)
+        response = requests.get(self.accounts_base_url + f"user_profile?username={username}", headers=self.headers, timeout=5)
 
         return response
 

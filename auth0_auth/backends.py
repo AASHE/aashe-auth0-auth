@@ -49,8 +49,13 @@ class Auth0Backend(OIDCAuthenticationBackend):
         family_name = claims.get("family_name", "")
         # User update
         user.username = user_id
-        user.first_name = given_name
-        user.last_name = family_name
+        # Only overwrite an existing name when the claim actually supplies one -
+        # some logins' userinfo responses omit given_name/family_name, and we
+        # don't want to blank out a name that was previously set correctly.
+        if given_name:
+            user.first_name = given_name
+        if family_name:
+            user.last_name = family_name
         user.is_active = True
         # Relationships
         self._fill_user_with_groups(user, claims)
